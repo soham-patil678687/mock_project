@@ -1,0 +1,56 @@
+<ion-grid class="cart-item-container">
+  <ion-row class="ion-align-items-center">
+    <ion-col size="3" size-sm="2">
+      <div class="image-wrapper">
+        <ion-img [src]="imageUrl()" [alt]="pizzaName()"></ion-img>
+      </div>
+    </ion-col>
+
+    <ion-col size="5" size-sm="6">
+      <div class="pizza-details">
+        <h2 class="pizza-title">{{ pizzaName() }}</h2>
+        @if (baseToppings().length > 0) {
+          <p class="toppings-summary">
+            <ion-text color="medium">
+              {{ baseToppings().join(", ") }}
+            </ion-text>
+          </p>
+        }
+        @if (extraToppings().length > 0) {
+          <p class="toppings-summary extras-line">
+            <ion-text color="dark">
+              <strong>Extra toppings:</strong> {{ extraToppings().join(", ") }}
+            </ion-text>
+          </p>
+        }
+      </div>
+    </ion-col>
+
+    <ion-col size="4" class="cart-actions">
+      <div class="action-stack">
+        <div class="qty-selector">
+          <ion-button fill="clear" (click)="changeQty(-1)" class="qty-btn">
+            <ion-icon name="remove-outline" slot="icon-only"></ion-icon>
+          </ion-button>
+
+          <span class="qty-val">{{ quantity() }}</span>
+
+          <ion-button fill="clear" (click)="changeQty(1)" class="qty-btn">
+            <ion-icon name="add-outline" slot="icon-only"></ion-icon>
+          </ion-button>
+        </div>
+
+        <ion-button
+          fill="clear"
+          color="danger"
+          (click)="removeItem.emit()"
+          class="delete-icon"
+        >
+          <ion-icon name="trash-outline" slot="icon-only"></ion-icon>
+        </ion-button>
+
+        <div class="price-display">₹{{ totalItemPrice() }}</div>
+      </div>
+    </ion-col>
+  </ion-row>
+</ion-grid>

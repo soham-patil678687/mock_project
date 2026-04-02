@@ -1,0 +1,17 @@
+<ion-content class="home-content">
+  <section class="story-section">
+    <img src="assets/images/str.png" alt="Our Story" class="story-image" />
+    <p>{{ storyText }}</p>
+  </section>
+
+  <section class="info-sections">
+    @for (section of sections; track section.title; let i = $index) {
+    <app-info-section
+      [title]="section.title"
+      [description]="section.description"
+      [imageUrl]="section.imageUrl"
+      [imagePosition]="i % 2 === 0 ? 'left' : 'right'"
+    ></app-info-section>
+    }
+  </section>
+</ion-content>

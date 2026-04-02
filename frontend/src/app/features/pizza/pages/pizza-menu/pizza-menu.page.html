@@ -1,0 +1,53 @@
+<ion-content class="menu-content" [fullscreen]="true">
+  <div class="top-nav">
+    <div class="nav-left">
+      <ion-button fill="clear" (click)="goBack()" class="back-btn">
+        <ion-icon name="chevron-back-outline"></ion-icon>
+      </ion-button>
+    </div>
+
+    <div class="nav-center">
+      <span class="nav-title">Our Menu</span>
+    </div>
+
+    <div class="nav-right"></div>
+  </div>
+
+  <div class="menu-container">
+    <header class="menu-intro">
+      <h2>Pizza Studio</h2>
+      <p>Select a signature recipe or customize your own</p>
+    </header>
+
+    @if (isLoading()) {
+    <div class="loader-wrap">
+      <ion-spinner name="crescent" color="primary"></ion-spinner>
+      <p>Fetching the freshest dough...</p>
+    </div>
+    } @else if (hasError()) {
+    <div class="loader-wrap error">
+      <ion-icon name="alert-circle-outline"></ion-icon>
+      <p>We couldn't load the menu.</p>
+      <ion-button fill="outline" color="dark" (click)="ngOnInit()"
+        >Retry</ion-button
+      >
+    </div>
+    } @else {
+    <ion-grid class="pizza-grid">
+      <ion-row>
+        @for (pizza of allPizza(); track pizza._id || pizza.name) {
+        <ion-col size="12" size-md="6" size-lg="4">
+          <app-pizza-item
+            [pizza]="pizza"
+            [quantity]="quantityFor(pizza)"
+            (updateQty)="onQtyChange($event, pizza)"
+            (customize)="onCustomize(pizza)"
+          >
+          </app-pizza-item>
+        </ion-col>
+        }
+      </ion-row>
+    </ion-grid>
+    }
+  </div>
+</ion-content>

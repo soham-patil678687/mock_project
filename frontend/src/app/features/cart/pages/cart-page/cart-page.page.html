@@ -1,0 +1,75 @@
+<ion-content class="cart-content">
+  <div class="cart-main-wrapper">
+    <header class="cart-header">
+      <ion-button fill="clear" (click)="navController.back()" class="back-btn">
+        <ion-icon name="chevron-back-outline"></ion-icon>
+      </ion-button>
+      <div class="header-text">
+        <h1>Your Basket</h1>
+        <p>{{ checkoutCount() }} items ready for checkout</p>
+      </div>
+    </header>
+
+    @if (isLoading()) {
+    <div class="state-container">
+      <ion-spinner name="crescent"></ion-spinner>
+      <p>Updating your cart...</p>
+    </div>
+    } @else if (cartItems().length === 0) {
+    <div class="state-container empty">
+      <ion-icon name="cart-outline"></ion-icon>
+      <h3>Your basket is empty</h3>
+      <ion-button
+        (click)="navController.navigateForward('/pizza-menu')"
+        fill="clear"
+        >Browse Menu</ion-button
+      >
+    </div>
+    } @else {
+    <div class="cart-list">
+      @for (item of cartItems(); track item._id) {
+      <div class="cart-item-card">
+        <app-cart-item
+          [imageUrl]="item.pizza.image"
+          [pizzaName]="item.pizza.name"
+          [baseToppings]="item.pizza.baseToppings || []"
+          [extraToppings]="extraToppingsFor(item)"
+          [unitPrice]="lineUnitPrice(item)"
+          [quantity]="item.quantity"
+          (updateQty)="onQtyChange($event, item)"
+          (removeItem)="onRemove(item)"
+        ></app-cart-item>
+      </div>
+      }
+    </div>
+
+    <section class="summary-card">
+      <div class="summary-row">
+        <span>Subtotal</span>
+        <span>₹{{ checkoutTotal() }}</span>
+      </div>
+      <div class="summary-row">
+        <span>Delivery Fee</span>
+        <span class="free">FREE</span>
+      </div>
+      <div class="divider"></div>
+      <div class="summary-row total-row">
+        <div class="total-info">
+          <strong>Grand Total</strong>
+          <small>Inclusive of all taxes</small>
+        </div>
+        <strong class="grand-price">₹{{ checkoutTotal() }}</strong>
+      </div>
+
+      <ion-button
+        class="checkout-action-btn"
+        expand="block"
+        (click)="onCheckout()"
+      >
+        PROCEED TO PAYMENT
+        <ion-icon name="arrow-forward-outline" slot="end"></ion-icon>
+      </ion-button>
+    </section>
+    }
+  </div>
+</ion-content>

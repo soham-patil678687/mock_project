@@ -1,0 +1,54 @@
+<div class="nav-shell">
+  <div class="brand-logo-wrap">
+    <img class="brand-logo" src="assets/images/logo.jpg" alt="Pizza Studio" />
+  </div>
+
+  <nav class="nav-container" aria-label="Primary navigation">
+    <a
+      routerLink="/home"
+      routerLinkActive="active"
+      class="nav-item"
+      aria-label="Go to home"
+    >
+      <ion-icon name="home-outline"></ion-icon>
+      <span class="nav-label">Home</span>
+    </a>
+
+    <a
+      routerLink="/menu"
+      routerLinkActive="active"
+      class="nav-item"
+      aria-label="Go to menu"
+    >
+      <ion-icon name="restaurant-outline"></ion-icon>
+      <span class="nav-label">Menu</span>
+    </a>
+
+    <a
+      routerLink="/customize"
+      routerLinkActive="active"
+      class="nav-item"
+      aria-label="Go to build pizza"
+    >
+      <ion-icon name="leaf-outline"></ion-icon>
+      <span class="nav-label">Build</span>
+    </a>
+
+    <a
+      routerLink="/cart-page"
+      routerLinkActive="active"
+      class="nav-item cart-link"
+      aria-label="Go to cart"
+    >
+      <div class="icon-wrapper">
+        <ion-icon name="cart-outline"></ion-icon>
+        @if (store.cartCount() > 0) {
+          <ion-badge color="danger" class="cart-badge">
+            {{ store.cartCount() }}
+          </ion-badge>
+        }
+      </div>
+      <span class="nav-label">Cart</span>
+    </a>
+  </nav>
+</div>

@@ -1,0 +1,199 @@
+:host {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.nav-shell {
+  position: relative;
+  width: 100%;
+}
+
+.brand-logo-wrap {
+  display: none;
+}
+
+.brand-logo {
+  display: block;
+  height: 38px;
+  width: auto;
+  max-width: 138px;
+  object-fit: contain;
+  border-radius: 6px;
+}
+
+.nav-container {
+  --menu-bg: rgba(255, 255, 255, 0.9);
+  --menu-border: rgba(44, 62, 80, 0.1);
+  --menu-text: #5a6678;
+  --menu-active: #0f6fff;
+  --menu-shadow: 0 10px 28px rgba(0, 0, 0, 0.12);
+
+  display: grid;
+  grid-template-columns: repeat(4, minmax(52px, 1fr));
+  align-items: center;
+  width: 100%;
+  min-height: 58px;
+  padding: 6px max(10px, env(safe-area-inset-left))
+    calc(8px + env(safe-area-inset-bottom))
+    max(10px, env(safe-area-inset-right));
+  background: var(--menu-bg);
+  border-radius: 18px;
+  border: 1px solid var(--menu-border);
+  box-shadow: var(--menu-shadow);
+  backdrop-filter: saturate(140%) blur(12px);
+}
+
+.nav-item {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 44px;
+  text-decoration: none;
+  color: var(--menu-text);
+  transition:
+    transform 0.18s ease,
+    color 0.2s ease,
+    background-color 0.2s ease;
+  position: relative;
+  border-radius: 12px;
+  padding: 4px 8px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.nav-item ion-icon {
+  font-size: 22px;
+  transition: transform 0.2s ease;
+}
+
+.nav-label {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.active {
+  color: var(--menu-active) !important;
+  background: rgba(15, 111, 255, 0.1);
+}
+
+.active ion-icon {
+  transform: translateY(-1px) scale(1.06);
+}
+
+.active::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--menu-active);
+  position: absolute;
+  bottom: 2px;
+}
+
+.icon-wrapper {
+  position: relative;
+  display: inline-flex;
+}
+
+.cart-badge {
+  position: absolute;
+  top: -8px;
+  right: -12px;
+  font-size: 0.62rem;
+  font-weight: 700;
+  --padding-start: 4px;
+  --padding-end: 4px;
+  border-radius: 10px;
+  border: 2px solid #fff;
+  min-width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (min-width: 768px) {
+  :host {
+    display: block;
+    width: 100%;
+  }
+
+  .nav-shell {
+    display: flex;
+    align-items: center;
+    min-height: 76px;
+    padding: 0 12px;
+  }
+
+  .brand-logo-wrap {
+    display: flex;
+    align-items: center;
+    min-width: 146px;
+    z-index: 2;
+  }
+
+  .nav-container {
+    display: flex;
+    justify-content: center;
+    width: fit-content;
+    max-width: 100%;
+    min-height: 46px;
+    gap: 14px;
+    margin: 0;
+    border-radius: 14px;
+    padding: 8px 14px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .nav-item {
+    flex-direction: row;
+    gap: 10px;
+    min-height: 36px;
+    padding: 8px 14px;
+  }
+
+  .nav-item ion-icon {
+    font-size: 19px;
+  }
+
+  .nav-label {
+    font-size: 0.86rem;
+    font-weight: 600;
+  }
+
+  .nav-item:hover {
+    color: var(--menu-active);
+    background: rgba(15, 111, 255, 0.08);
+    transform: translateY(-1px);
+  }
+
+  .active::after {
+    bottom: 4px;
+  }
+}
+
+@media (max-width: 991px) {
+  .nav-container {
+    margin: 0 auto;
+    width: 100%; /* Or set a max-width if you want it narrower */
+    border-radius: 25px; /* Fully rounded floating look */
+    border: 1px solid rgba(0, 0, 0, 0.05);
+  }
+
+  .nav-shell {
+    background: transparent;
+  }
+}
+
+@media (min-width: 1200px) {
+  .brand-logo {
+    height: 44px;
+    max-width: 160px;
+  }
+}

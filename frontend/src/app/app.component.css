@@ -1,0 +1,61 @@
+/* Your existing content styles */
+.preview-content {
+  --padding-start: 16px;
+  --padding-end: 16px;
+  --padding-top: 16px;
+  /* This padding is vital so the last pizza isn't hidden behind the floating bar */
+  --padding-bottom: 120px;
+}
+
+/* Your existing card styles */
+.preview-card {
+  max-width: 520px;
+  margin: 16px auto;
+  padding: 16px;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+}
+
+.preview-card h2 {
+  margin: 0 0 8px;
+  font-size: 1.1rem;
+}
+
+.preview-card p {
+  margin: 4px 0;
+  color: #4d4d4d;
+}
+
+/* --- THE FLOATING NAV LOGIC --- */
+
+/* 1. Make the footer invisible/transparent */
+ion-footer {
+  background: transparent;
+  pointer-events: none; /* Allows clicks to pass through the empty footer space */
+  position: absolute;
+  bottom: 0;
+  border: none;
+}
+
+ion-footer::before {
+  display: none; /* Removes the default Ionic top-border on footers */
+}
+
+/* 2. The wrapper that "lifts" the menu up */
+.floating-nav-wrapper {
+  pointer-events: auto; /* Re-enables clicks for the menu buttons */
+  padding: 0 16px; /* Side spacing */
+  margin-bottom: calc(
+    20px + env(safe-area-inset-bottom)
+  ); /* Lifts it up + handles iPhone notches */
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+/* 3. Ensure the desktop toolbar is clean */
+ion-header ion-toolbar {
+  --background: #fff;
+  --border-width: 0 0 1px;
+}

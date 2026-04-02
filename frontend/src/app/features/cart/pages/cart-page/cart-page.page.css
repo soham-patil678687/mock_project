@@ -1,0 +1,142 @@
+:host {
+  --studio-orange: #ff6b00;
+  --studio-dark: #121212;
+  --studio-gray: #f8f9fa;
+}
+
+.cart-content {
+  --background: var(--studio-gray);
+  --padding-bottom: 60px;
+}
+
+/* THE WIDTH FIX: Centered for Windows, Full for Mobile */
+.cart-main-wrapper {
+  width: 100%;
+  max-width: 800px; /* Windows/Large Screen Width */
+  margin: 0 auto; /* Centers the container */
+  padding: 20px;
+}
+
+/* Header Styles */
+.cart-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.back-btn {
+  --color: var(--studio-dark);
+  --padding-start: 0;
+  margin: 0;
+}
+
+.header-text h1 {
+  font-size: 1.8rem;
+  font-weight: 900;
+  margin: 0;
+}
+
+.header-text p {
+  margin: 0;
+  color: #8e8e93;
+  font-size: 0.85rem;
+}
+
+/* List of Cards */
+.cart-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 30px;
+}
+
+.cart-item-card {
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.02);
+}
+
+/* THE SUMMARY CARD (Receipt Style) */
+.summary-card {
+  background: white;
+  border-radius: 30px;
+  padding: 30px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.06);
+  border: 1px solid rgba(0, 0, 0, 0.02);
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  color: #636366;
+  font-weight: 500;
+}
+
+.free {
+  color: #34c759;
+  font-weight: 700;
+}
+
+.divider {
+  height: 1px;
+  background: #f2f2f7;
+  margin: 16px 0;
+}
+
+.total-row {
+  color: var(--studio-dark);
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.total-info strong {
+  font-size: 1.1rem;
+  display: block;
+}
+
+.total-info small {
+  color: #8e8e93;
+  font-size: 0.75rem;
+}
+
+.grand-price {
+  font-size: 1.7rem;
+  font-weight: 900;
+}
+
+.checkout-action-btn {
+  --background: var(--studio-orange);
+  --border-radius: 18px;
+  --height: 60px;
+  font-weight: 800;
+  font-size: 1rem;
+  margin: 0;
+  box-shadow: 0 10px 25px rgba(255, 107, 0, 0.3);
+}
+
+/* Desktop Specific Adjustments */
+@media (min-width: 992px) {
+  .cart-main-wrapper {
+    padding: 40px 20px;
+  }
+}
+
+/* Empty State */
+.state-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 300px;
+  text-align: center;
+}
+
+.state-container ion-icon {
+  font-size: 4rem;
+  color: #d1d1d6;
+  margin-bottom: 16px;
+}

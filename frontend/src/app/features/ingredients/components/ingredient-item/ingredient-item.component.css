@@ -1,0 +1,53 @@
+/* Vertical alignment for the whole row */
+.ion-align-items-center {
+  align-items: center;
+  border-bottom: 1px solid var(--ion-color-step-150);
+  padding: 8px 0;
+}
+
+.img-wrapper {
+  /* Using 'rem' ensures the image scales with the text size */
+  width: 5.75rem; /* approx 92px */
+  height: 5.75rem;
+  border-radius: 0.5rem; /* 8px */
+  overflow: hidden;
+  flex-shrink: 0; /* CRITICAL: Prevents image from squishing on small Androids */
+}
+
+.ingredient-info .name {
+  font-size: 1rem;
+  color: var(--ion-text-color);
+}
+
+.ingredient-info .price {
+  font-size: 0.85rem;
+  color: var(--ion-color-step-600);
+}
+
+.quantity-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.topping-controls {
+  display: flex;
+  align-items: center;
+  background: var(--ion-color-light);
+  border-radius: 8px;
+  padding: 2px;
+}
+
+.quantity-display {
+  font-weight: bold;
+  padding: 0 8px;
+}
+
+.remove-btn {
+  background: none;
+  border: none;
+  color: var(--ion-color-danger);
+  font-size: 1.2rem;
+  margin-left: 4px;
+}

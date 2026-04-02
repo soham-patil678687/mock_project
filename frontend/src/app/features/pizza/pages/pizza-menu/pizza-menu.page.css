@@ -1,0 +1,102 @@
+:host {
+  --studio-orange: #ff6b00;
+  --studio-dark: #121212;
+  --studio-gray: #f4f7f9;
+}
+
+.menu-content {
+  --background: var(--studio-gray);
+}
+
+/* Three-Column Header for Perfect Centering */
+.top-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 16px;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.nav-left,
+.nav-right {
+  flex: 1;
+  display: flex;
+}
+
+.nav-center {
+  flex: 2;
+  text-align: center;
+}
+
+.back-btn {
+  --color: var(--studio-dark);
+  --padding-start: 0;
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+.nav-title {
+  font-weight: 900;
+  font-size: 1rem;
+  color: var(--studio-dark);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+/* Menu Container & Intro */
+.menu-container {
+  max-width: 1200px; /* Windows Desktop optimization */
+  margin: 0 auto;
+  padding: 10px 20px 60px;
+}
+
+.menu-intro {
+  margin: 24px 0 16px 8px;
+}
+
+.menu-intro h2 {
+  font-size: 2.2rem;
+  font-weight: 900;
+  margin: 0;
+  color: var(--studio-dark);
+  letter-spacing: -1px;
+}
+
+.menu-intro p {
+  margin: 6px 0;
+  color: #8e8e93;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+/* Loader & Error States */
+.loader-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 300px;
+  text-align: center;
+  color: #8e8e93;
+}
+
+.loader-wrap ion-spinner {
+  width: 45px;
+  height: 45px;
+  margin-bottom: 16px;
+}
+
+/* Grid layout polish */
+.pizza-grid {
+  padding: 0;
+}
+
+ion-col {
+  padding: 12px;
+}

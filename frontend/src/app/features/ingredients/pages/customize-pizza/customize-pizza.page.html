@@ -1,0 +1,73 @@
+<ion-content class="customize-content">
+  <div class="top-nav">
+    <ion-button fill="clear" (click)="navController.back()" class="back-btn">
+      <ion-icon name="chevron-back-outline"></ion-icon>
+    </ion-button>
+    <span class="nav-title">Customize Your Slice</span>
+  </div>
+
+  <header class="pizza-hero">
+    <div class="hero-content">
+      <div class="hero-text">
+        <h1>{{ pizza()?.name }}</h1>
+        <div class="meta-tags">
+          <span class="tag price-tag">₹{{ pizza()?.price }}</span>
+          <span class="tag">Fresh Base</span>
+        </div>
+        <p class="description">{{ pizza()?.description }}</p>
+      </div>
+
+      <div class="hero-image-wrap">
+        <div class="image-glow"></div>
+        <img [src]="pizza()?.image" [alt]="pizza()?.name" class="pizza-img" />
+      </div>
+    </div>
+  </header>
+
+  <main class="ingredients-container">
+    <div class="section-header">
+      <h3>Extra Toppings</h3>
+      <p>Select ingredients to add more flavor</p>
+    </div>
+
+    @if (isLoading()) {
+    <div class="loader-wrap">
+      <ion-spinner name="crescent"></ion-spinner>
+    </div>
+    }
+
+    <div class="ingredients-grid">
+      @for (ingredient of ingredients(); track ingredient._id) {
+      <app-ingredient-item
+        [name]="ingredient.name"
+        [imageUrl]="ingredient.image"
+        [price]="ingredient.price"
+        [quantity]="quantityForIngredient(ingredient)"
+        (quantityChange)="onIngredientQuantityChange(ingredient, $event)"
+      >
+      </app-ingredient-item>
+      }
+    </div>
+  </main>
+
+  <div class="checkout-anchor">
+    <div class="checkout-card">
+      <div class="price-stack">
+        <span class="label">Total Amount</span>
+        <span class="amount">₹{{ totalPrice() }}</span>
+      </div>
+      <ion-button
+        (click)="addToCart()"
+        [disabled]="isSaving()"
+        class="add-btn"
+        color="primary"
+      >
+        @if (isSaving()) {
+        <ion-spinner name="dots"></ion-spinner>
+        } @else { ADD TO CART
+        <ion-icon name="cart-outline" slot="end"></ion-icon>
+        }
+      </ion-button>
+    </div>
+  </div>
+</ion-content>

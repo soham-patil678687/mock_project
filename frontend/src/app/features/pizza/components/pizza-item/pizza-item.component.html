@@ -1,0 +1,66 @@
+<ion-card class="pizza-card">
+  <div class="image-container">
+    <ion-img [src]="pizza().image" [alt]="pizza().name"></ion-img>
+  </div>
+
+  <ion-card-header>
+    <div class="title-container">
+      <div class="veg-nonveg-icon" [class.is-veg]="isVeg()">
+        <div class="inner-circle"></div>
+      </div>
+      <ion-card-title>
+        <b>{{ pizza().name }}</b>
+      </ion-card-title>
+    </div>
+  </ion-card-header>
+
+  <ion-card-content>
+    <ion-text class="description">
+      {{ pizza().description }}
+    </ion-text>
+
+    <div class="card-footer">
+      <div class="price-section">
+        <span class="currency">₹</span>
+        <span class="amount">{{ pizza().price }}</span>
+      </div>
+
+      <div class="action-buttons">
+        <ion-button
+          fill="clear"
+          color="medium"
+          (click)="customize.emit()"
+          class="customize-btn"
+        >
+          <ion-icon slot="start" name="settings-outline"></ion-icon>
+          <ion-text>Customize</ion-text>
+        </ion-button>
+
+        <div class="qty-wrapper">
+          @if (quantity() === 0) {
+            <ion-button
+              fill="solid"
+              color="primary"
+              class="add-btn"
+              (click)="changeQty(1)"
+            >
+              ADD
+            </ion-button>
+          } @else {
+            <div class="qty-selector">
+              <ion-button fill="clear" (click)="changeQty(-1)">
+                <ion-icon name="remove-outline" slot="icon-only"></ion-icon>
+              </ion-button>
+
+              <span class="qty-count">{{ quantity() }}</span>
+
+              <ion-button fill="clear" (click)="changeQty(1)">
+                <ion-icon name="add-outline" slot="icon-only"></ion-icon>
+              </ion-button>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  </ion-card-content>
+</ion-card>
